@@ -20,3 +20,8 @@ cmake -DKokkos_ENABLE_TESTS=ON -DKokkos_ENABLE_HIP=ON -DCMAKE_CXX_COMPILER=hipcc
 ```
 cmake -DKokkos_ENABLE_TESTS=ON -DKokkos_ENABLE_OPENMPTARGET=ON -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS="-fopenmp-targets=nvptx64" -DLIBDL_LIBRARY=/usr/lib/x86_64-linux-gnu/libdl.so ..
 ```
+
+### OpenMPTarget aomp
+```
+cmake -DKokkos_ENABLE_TESTS=ON -DKokkos_ENABLE_OPENMPTARGET=ON -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS="-fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906" -DLIBDL_LIBRARY=/usr/lib/x86_64-linux-gnu/libdl.so ..
+```
